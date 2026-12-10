@@ -35,6 +35,10 @@ project(":micronaut-test-resources-kafka") {
 }
 
 repositories {
+    maven {
+        name = providers.gradleProperty('mavenCentralMirrorName').get()
+        url = uri(providers.gradleProperty('mavenCentralMirrorUrl').get())
+    }
     mavenCentral()
 //    maven {
 //        url "https://s01.oss.sonatype.org/content/repositories/snapshots"

@@ -10,14 +10,3 @@ dependencies {
     testCompileOnly(mnData.micronaut.data.processor)
     testCompileOnly(mn.micronaut.inject.groovy)
 }
-
-repositories {
-    maven {
-        name = providers.gradleProperty('mavenCentralMirrorName').get()
-        url = uri(providers.gradleProperty('mavenCentralMirrorUrl').get())
-    }
-    mavenCentral()
-//    maven {
-//        url "https://s01.oss.sonatype.org/content/repositories/snapshots"
-//    }
-}

@@ -4,6 +4,8 @@ The container is configured with replica set functionality enabled.
 
 The default image (`{default-image-mongodb}`) can be overwritten by setting the `test-resources.containers.mongodb.image-name` property.
 
+If you override the image, check the https://www.mongodb.com/docs/v8.3/administration/production-notes/#platform-support-notes[MongoDB kernel compatibility notes] for the Linux kernel used by your Docker host.
+
 The default database name can be overwritten by setting the `test-resources.containers.mongodb.db-name` property.
 
 Alternatively, if you have multiple MongoDB servers declared in your configuration, the test resources service will supply a different replica set for each database.

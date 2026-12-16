@@ -7,6 +7,13 @@ description = """
 Provides support for launching a Kafka test container.
 """
 
+micronautBuild {
+    // Use 4.4.0 as the first release for binary compatibility checks.
+    binaryCompatibility {
+        enabledAfter("4.4.0")
+    }
+}
+
 dependencies {
     implementation(libs.managed.testcontainers.kafka)
     implementation(mnKafka.kafka.clients)

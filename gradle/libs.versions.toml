@@ -59,8 +59,9 @@ managed-wiremock-testcontainers = "1.0-alpha-15"
 commons-compress="1.28.0"
 httpclient5 = "5.6.3"
 httpcore5 = "5.4.3"
-lz4-java = "1.11.1"
+lz4-java = "1.11.4"
 micrometer-core = "1.16.6"
+snappy-java = "1.1.10.9"
 
 # Documentation examples (test-suite-docs-*)
 wiremock = "3.13.2"
@@ -169,6 +170,7 @@ httpcore5 = { module = "org.apache.httpcomponents.core5:httpcore5", version.ref 
 httpcore5-h2 = { module = "org.apache.httpcomponents.core5:httpcore5-h2", version.ref = "httpcore5" }
 lz4-java = { module = "at.yawk.lz4:lz4-java", version.ref = "lz4-java" }
 micrometer-core = { module = "io.micrometer:micrometer-core", version.ref = "micrometer-core" }
+snappy-java = { module = "org.xerial.snappy:snappy-java", version.ref = "snappy-java" }
 
 [bundles]
 

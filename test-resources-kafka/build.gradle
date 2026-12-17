@@ -17,7 +17,10 @@ dependencies {
 
     constraints {
         implementation(libs.lz4.java) {
-            because "fixes GHSA-xx22-p4ch-683r in the Kafka client transitive dependencies"
+            because "fixes security advisories in the Kafka client's transitive LZ4 dependency"
+        }
+        implementation(libs.snappy.java) {
+            because "fixes security advisories in the Kafka client's transitive Snappy dependency"
         }
     }
 }

@@ -20,5 +20,5 @@ class JavamailSessionProvider(
     val props = Properties()
     props.put("mail.smtp.host", smtpHost)
     props.put("mail.smtp.port", smtpPort)
-    Session.getDefaultInstance(props)
+    Session.getInstance(props)
 // end::clazz[]

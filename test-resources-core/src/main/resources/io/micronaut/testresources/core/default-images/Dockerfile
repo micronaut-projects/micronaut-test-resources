@@ -19,7 +19,7 @@ FROM hashicorp/consul:2.0.3 AS consul
 
 # provider: couchbase
 # property: test-resources.containers.couchbase.image-name
-FROM couchbase/server:8.0.2 AS couchbase
+FROM couchbase/server:8.0.5 AS couchbase
 
 # provider: elasticsearch
 # property: test-resources.containers.elasticsearch.image-name

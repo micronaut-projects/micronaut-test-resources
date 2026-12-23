@@ -1,0 +1,14 @@
+package io.micronaut.testresources.docs.kafka
+
+// tag::imports[]
+import io.micronaut.context.annotation.{Requires, Value}
+import jakarta.inject.Singleton
+// end::imports[]
+
+// tag::clazz[]
+@Singleton
+@Requires(property = "kafka.schema.registry.url") // <1>
+class SchemaRegistryClientConfiguration(
+  @Value("${kafka.schema.registry.url}") val schemaRegistryUrl: String // <2>
+)
+// end::clazz[]

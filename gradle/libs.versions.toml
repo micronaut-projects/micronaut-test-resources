@@ -36,9 +36,12 @@ micronaut-rabbitmq = "5.1.0"
 micronaut-r2dbc = "7.1.0"
 micronaut-reactor = "4.3.0"
 micronaut-redis = "7.1.0"
+micronaut-scala = "1.0.0-M3"
 micronaut-security = "5.4.0"
 micronaut-serde = "3.2.0"
 micronaut-sql = "7.1.3"
+# The compiler plugin of Micronaut Scala is published once per Scala version, so this must be a version it supports
+scala = "3.9.0"
 spock = "2.4-groovy-5.0"
 vertx-client = "5.1.6"
 amazon-awssdk-v1 = "1.12.797"
@@ -169,6 +172,9 @@ httpcore5 = { module = "org.apache.httpcomponents.core5:httpcore5", version.ref 
 httpcore5-h2 = { module = "org.apache.httpcomponents.core5:httpcore5-h2", version.ref = "httpcore5" }
 lz4-java = { module = "at.yawk.lz4:lz4-java", version.ref = "lz4-java" }
 micrometer-core = { module = "io.micrometer:micrometer-core", version.ref = "micrometer-core" }
+
+micronaut-runtime-scala = { module = "io.micronaut.scala:micronaut-runtime-scala", version.ref = "micronaut-scala" }
+scala3-library = { module = "org.scala-lang:scala3-library_3", version.ref = "scala" }
 
 [bundles]
 

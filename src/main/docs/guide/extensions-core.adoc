@@ -15,7 +15,7 @@ snippet::io.micronaut.testresources.docs.core.MyTest[project-base="test-suite-do
 
 <1> The properties are added to the test properties before the application context is started
 
-[.lang-java.lang-kotlin.lang-scala]
+[.multi-language-text.lang-java.lang-kotlin.lang-scala]
 NOTE: With JUnit 5, a test class implementing `TestPropertyProvider` must use the `@TestInstance(TestInstance.Lifecycle.PER_CLASS)` lifecycle.
 
 [.lang-python]
@@ -47,7 +47,7 @@ snippet::io.micronaut.testresources.docs.core.ConnectionSpec[project-base="test-
 <1> The `rabbitmq.uri` property was resolved by test resources and is available in the test properties
 <2> The computed `rabbitmq.servers.product-cluster.port` property is added to the test properties
 
-[.lang-scala]
+[.multi-language-text.lang-scala]
 NOTE: In Scala, declare the provider in the companion object of the test or at the top level. An inner class of the test cannot be created without an instance of the test.
 
 [.lang-python]

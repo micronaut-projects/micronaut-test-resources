@@ -18,7 +18,7 @@ snippet::io.micronaut.testresources.docs.core.MyTest[project-base="test-suite-do
 [.multi-language-text.lang-java.lang-kotlin.lang-scala]
 NOTE: With JUnit 5, a test class implementing `TestPropertyProvider` must use the `@TestInstance(TestInstance.Lifecycle.PER_CLASS)` lifecycle.
 
-[.lang-python]
+[.multi-language-text.lang-python]
 NOTE: This example is Java, Kotlin, Groovy and Scala only, because Micronaut Test reads the properties of a `TestPropertyProvider` before the application context, and with it the Python runtime, is started, so a Python test class cannot implement the interface. Supply such properties from a Java `ApplicationContextConfigurer` (`@ContextConfigurer`) instead.
 
 However, a `TestPropertyProvider` cannot access values which are provided by Micronaut Test Resources, or values which are available in your configuration files, which means that you cannot compute a new property based on the value of other properties.
@@ -50,7 +50,7 @@ snippet::io.micronaut.testresources.docs.core.ConnectionSpec[project-base="test-
 [.multi-language-text.lang-scala]
 NOTE: In Scala, declare the provider in the companion object of the test or at the top level. An inner class of the test cannot be created without an instance of the test.
 
-[.lang-python]
+[.multi-language-text.lang-python]
 NOTE: These two examples are Java, Kotlin, Groovy and Scala only, because `@TestResourcesProperties` is read from the test class by reflection, and the provider instantiated, before the application context, and with it the Python runtime, is started. Write the annotated test and its `TestResourcesPropertyProvider` in Java, Kotlin, Groovy or Scala.
 
 A test resources property provider can access:

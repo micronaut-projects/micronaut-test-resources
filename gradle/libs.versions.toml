@@ -61,6 +61,7 @@ commons-compress="1.28.0"
 httpclient5 = "5.7"
 httpcore5 = "5.5.1"
 lz4-java = "1.17.0"
+snappy-java = "1.1.10.13"
 micrometer-core = "1.18.1"
 
 # Documentation examples (test-suite-docs-*)
@@ -170,6 +171,7 @@ httpclient5 = { module = "org.apache.httpcomponents.client5:httpclient5", versio
 httpcore5 = { module = "org.apache.httpcomponents.core5:httpcore5", version.ref = "httpcore5" }
 httpcore5-h2 = { module = "org.apache.httpcomponents.core5:httpcore5-h2", version.ref = "httpcore5" }
 lz4-java = { module = "at.yawk.lz4:lz4-java", version.ref = "lz4-java" }
+snappy-java = { module = "org.xerial.snappy:snappy-java", version.ref = "snappy-java" }
 micrometer-core = { module = "io.micrometer:micrometer-core", version.ref = "micrometer-core" }
 
 [bundles]

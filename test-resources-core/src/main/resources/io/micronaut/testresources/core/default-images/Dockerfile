@@ -79,7 +79,7 @@ FROM pgsty/minio:RELEASE.2026-08-04T00-00-00Z AS minio
 
 # provider: mongodb
 # property: test-resources.containers.mongodb.image-name
-FROM mongo:8.3.8 AS mongodb
+FROM mongo:8.3.18 AS mongodb
 
 # provider: mssql
 # property: test-resources.containers.mssql.image-name

@@ -16,7 +16,7 @@
 
 [versions]
 micronaut = "5.3.3"
-micronaut-platform = "5.1.5"
+micronaut-platform = "5.2.11"
 micronaut-aot = "3.1.0"
 micronaut-aws = "5.1.2"
 micronaut-cache = "6.2.0"

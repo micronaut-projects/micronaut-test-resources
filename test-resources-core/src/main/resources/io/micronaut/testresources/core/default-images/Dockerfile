@@ -71,7 +71,7 @@ FROM axllent/mailpit:v1.30.7 AS mailpit
 
 # provider: mariadb
 # property: test-resources.containers.mariadb.image-name
-FROM mariadb:12.3.2 AS mariadb
+FROM mariadb:12.3.4 AS mariadb
 
 # provider: minio
 # property: test-resources.containers.minio.image-name

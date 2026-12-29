@@ -1576,6 +1576,19 @@ class SchemaRegistryClientConfiguration {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="title">Requiring the Schema Registry URL</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.context.annotation.{Requires, Value}
+import jakarta.inject.Singleton
+
+@Singleton
+@Requires(property = "kafka.schema.registry.url") // <b class="conum">(1)</b>
+class SchemaRegistryClientConfiguration(
+  @Value("${kafka.schema.registry.url}") val schemaRegistryUrl: String // <b class="conum">(2)</b>
+)</code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -2005,6 +2018,28 @@ class MailpitApiTest extends Specification {
         request.uri.path == "/api/v1/messages"
     }
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="title">Using the Mailpit HTTP API</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.context.annotation.Value
+import io.micronaut.http.HttpRequest
+import io.micronaut.test.extensions.junit5.annotation.MicronautTest
+import org.junit.jupiter.api.Test
+
+import java.net.URI
+import scala.compiletime.uninitialized
+
+@MicronautTest
+class MailpitApiTest:
+
+  @Value("${mailpit.api.url}") // <b class="conum">(1)</b>
+  private var mailpitApiUrl: URI = uninitialized
+
+  @Test
+  def theMessagesAreListedThroughTheMailpitApi(): Unit =
+    val request = HttpRequest.GET[Any](mailpitApiUrl.resolve("/api/v1/messages")) // <b class="conum">(2)</b></code></pre>
 </div>
 </div>
 <div class="colist arabic">
@@ -3081,6 +3116,29 @@ class WireMockClientTest extends Specification {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="title">Configuring the WireMock client</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import com.github.tomakehurst.wiremock.client.WireMock
+import io.micronaut.context.annotation.Value
+import io.micronaut.test.extensions.junit5.annotation.MicronautTest
+import org.junit.jupiter.api.Test
+
+import java.net.URI
+import scala.compiletime.uninitialized
+
+@MicronautTest
+class WireMockClientTest:
+
+  @Value("${wiremock.url}") // <b class="conum">(1)</b>
+  private var wireMockUrl: String = uninitialized
+
+  @Test
+  def theWireMockClientIsConfiguredWithTheContainerUrl(): Unit =
+    val uri = URI.create(wireMockUrl)
+    WireMock.configureFor(uri.getHost, uri.getPort) // <b class="conum">(2)</b></code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -3939,6 +3997,29 @@ class JavamailSessionProvider implements SessionProvider {
         return Session.getDefaultInstance(props)
     }
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="title">Using the properties of a generic container</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.context.annotation.Value
+import io.micronaut.email.javamail.sender.SessionProvider
+import jakarta.inject.Singleton
+import jakarta.mail.Session
+
+import java.util.Properties
+
+@Singleton
+class JavamailSessionProvider(
+  @Value("${smtp.host}") smtpHost: String, // <b class="conum">(1)</b>
+  @Value("${smtp.port}") smtpPort: String  // <b class="conum">(2)</b>
+) extends SessionProvider:
+
+  override def session(): Session =
+    val props = Properties()
+    props.put("mail.smtp.host", smtpHost)
+    props.put("mail.smtp.port", smtpPort)
+    Session.getInstance(props)</code></pre>
 </div>
 </div>
 <div class="colist arabic">
@@ -5304,6 +5385,33 @@ class MyTest extends Specification implements TestPropertyProvider {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="title">Supplying test properties with a TestPropertyProvider</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.context.annotation.Value
+import io.micronaut.test.extensions.junit5.annotation.MicronautTest
+import io.micronaut.test.support.TestPropertyProvider
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.{Test, TestInstance}
+
+import scala.compiletime.uninitialized
+import scala.jdk.CollectionConverters.*
+
+@MicronautTest
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+class MyTest extends TestPropertyProvider:
+
+  @Value("${myapp.someProperty}")
+  private var someProperty: String = uninitialized
+
+  override def getProperties: java.util.Map[String, String] = // <b class="conum">(1)</b>
+    Map("myapp.someProperty" -&gt; "value").asJava
+
+  @Test
+  def thePropertyIsAvailableToTheTest(): Unit =
+    assertEquals("value", someProperty)</code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -5312,7 +5420,7 @@ class MyTest extends Specification implements TestPropertyProvider {
 </tr>
 </table>
 </div>
-<div class="admonitionblock note lang-java lang-kotlin">
+<div class="admonitionblock note multi-language-text lang-java lang-kotlin lang-scala">
 <table>
 <tr>
 <td class="icon">
@@ -5324,14 +5432,14 @@ With JUnit 5, a test class implementing <code>TestPropertyProvider</code> must u
 </tr>
 </table>
 </div>
-<div class="admonitionblock note lang-python">
+<div class="admonitionblock note multi-language-text lang-python">
 <table>
 <tr>
 <td class="icon">
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-This example is Java, Kotlin and Groovy only, because Micronaut Test reads the properties of a <code>TestPropertyProvider</code> before the application context, and with it the Python runtime, is started, so a Python test class cannot implement the interface. Supply such properties from a Java <code>ApplicationContextConfigurer</code> (<code>@ContextConfigurer</code>) instead.
+This example is Java, Kotlin, Groovy and Scala only, because Micronaut Test reads the properties of a <code>TestPropertyProvider</code> before the application context, and with it the Python runtime, is started, so a Python test class cannot implement the interface. Supply such properties from a Java <code>ApplicationContextConfigurer</code> (<code>@ContextConfigurer</code>) instead.
 </td>
 </tr>
 </table>
@@ -5449,6 +5557,36 @@ class ConnectionSpec extends Specification {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="title">Computing test properties with @TestResourcesProperties</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.context.annotation.Value
+import io.micronaut.core.annotation.ReflectiveAccess
+import io.micronaut.test.extensions.junit5.annotation.MicronautTest
+import io.micronaut.test.extensions.testresources.TestResourcesPropertyProvider
+import io.micronaut.test.extensions.testresources.annotation.TestResourcesProperties
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+import java.net.URI
+import scala.compiletime.uninitialized
+import scala.jdk.CollectionConverters.*
+
+@MicronautTest
+@TestResourcesProperties(
+  value = Array("rabbitmq.uri"), // <b class="conum">(1)</b>
+  providers = Array(classOf[ConnectionSpec.RabbitMQProvider]) // <b class="conum">(2)</b>
+)
+class ConnectionSpec:
+
+  @Value("${rabbitmq.servers.product-cluster.port}")
+  private var productClusterPort: Int = uninitialized
+
+  @Test
+  def theProductClusterPortIsDerivedFromTheRabbitMqUri(): Unit =
+    assertEquals(5672, productClusterPort)</code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -5508,6 +5646,19 @@ class ConnectionSpec extends Specification {
     }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="title">Implementing a TestResourcesPropertyProvider</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">object ConnectionSpec:
+
+  @ReflectiveAccess
+  class RabbitMQProvider extends TestResourcesPropertyProvider:
+
+    override def provide(testProperties: java.util.Map[String, Object]): java.util.Map[String, String] =
+      val uri = URI.create(testProperties.get("rabbitmq.uri").toString) // <b class="conum">(1)</b>
+      Map("rabbitmq.servers.product-cluster.port" -&gt; uri.getPort.toString).asJava // <b class="conum">(2)</b></code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -5520,14 +5671,26 @@ class ConnectionSpec extends Specification {
 </tr>
 </table>
 </div>
-<div class="admonitionblock note lang-python">
+<div class="admonitionblock note multi-language-text lang-scala">
 <table>
 <tr>
 <td class="icon">
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-These two examples are Java, Kotlin and Groovy only, because <code>@TestResourcesProperties</code> is read from the test class by reflection, and the provider instantiated, before the application context, and with it the Python runtime, is started. Write the annotated test and its <code>TestResourcesPropertyProvider</code> in Java, Kotlin or Groovy.
+In Scala, declare the provider in the companion object of the test or at the top level. An inner class of the test cannot be created without an instance of the test.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note multi-language-text lang-python">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+These two examples are Java, Kotlin, Groovy and Scala only, because <code>@TestResourcesProperties</code> is read from the test class by reflection, and the provider instantiated, before the application context, and with it the Python runtime, is started. Write the annotated test and its <code>TestResourcesPropertyProvider</code> in Java, Kotlin, Groovy or Scala.
 </td>
 </tr>
 </table>
@@ -5717,6 +5880,25 @@ class ScopeNameTest extends Specification {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="title">Declaring an explicit test resources scope</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.test.extensions.junit5.ScopeHolder
+import io.micronaut.test.extensions.junit5.annotation.{MicronautTest, TestResourcesScope}
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+import scala.jdk.OptionConverters.*
+
+@MicronautTest
+@TestResourcesScope("my scope") // <b class="conum">(1)</b>
+class ScopeNameTest:
+
+  @Test
+  def testSomething(): Unit =
+    assertEquals(Some("my scope"), ScopeHolder.get.toScala) // <b class="conum">(2)</b></code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -5813,6 +5995,25 @@ class ScopeNamingStrategyTest extends Specification {
         ScopeHolder.get().orElse(null) == ScopeNamingStrategyTest.name // <b class="conum">(2)</b>
     }
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="title">Declaring a test resources scope with a naming strategy</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.test.extensions.junit5.ScopeHolder
+import io.micronaut.test.extensions.junit5.annotation.{MicronautTest, ScopeNamingStrategy, TestResourcesScope}
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+import scala.jdk.OptionConverters.*
+
+@MicronautTest
+@TestResourcesScope(namingStrategy = classOf[ScopeNamingStrategy.TestClassName]) // <b class="conum">(1)</b>
+class ScopeNamingStrategyTest:
+
+  @Test
+  def testSomething(): Unit =
+    assertEquals(Some(classOf[ScopeNamingStrategyTest].getName), ScopeHolder.get.toScala) // <b class="conum">(2)</b></code></pre>
 </div>
 </div>
 <div class="colist arabic">

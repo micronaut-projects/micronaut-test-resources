@@ -7,7 +7,7 @@
 
 # provider: azurite
 # property: test-resources.containers.azurite.image-name
-FROM mcr.microsoft.com/azure-storage/azurite:3.36.0 AS azurite
+FROM mcr.microsoft.com/azure-storage/azurite:3.37.0 AS azurite
 
 # provider: azure-cosmos
 # property: test-resources.containers.azure-cosmos.image-name
@@ -39,7 +39,7 @@ FROM hivemq/hivemq-ce:2026.5 AS hivemq
 
 # provider: infinispan
 # property: test-resources.containers.infinispan.image-name
-FROM quay.io/infinispan/server:16.2.2 AS infinispan
+FROM quay.io/infinispan/server:16.3.1 AS infinispan
 
 # provider: kafka
 # property: test-resources.containers.kafka.image-name
@@ -59,7 +59,7 @@ FROM confluentinc/cp-ksqldb-server:8.4.1 AS kafka_ksqldb
 
 # provider: keycloak
 # property: test-resources.containers.keycloak.image-name
-FROM quay.io/keycloak/keycloak:26.7.2 AS keycloak
+FROM quay.io/keycloak/keycloak:26.8.2 AS keycloak
 
 # provider: localstack
 # property: test-resources.containers.localstack.image-name
@@ -87,7 +87,7 @@ FROM mcr.microsoft.com/mssql/server:2022-CU24-ubuntu-22.04 AS mssql
 
 # provider: mysql
 # property: test-resources.containers.mysql.image-name
-FROM mysql:26.7.0 AS mysql
+FROM mysql:26.10.0 AS mysql
 
 # provider: mysql
 # property: test-resources.containers.mysql.image-name
@@ -99,7 +99,7 @@ FROM neo4j:5.26.35 AS neo4j
 
 # provider: opensearch
 # property: test-resources.containers.opensearch.image-name
-FROM opensearchproject/opensearch:3.8.0 AS opensearch
+FROM opensearchproject/opensearch:3.9.0 AS opensearch
 
 # provider: opentelemetry
 # property: test-resources.containers.opentelemetry.image-name
@@ -115,7 +115,7 @@ FROM gvenzl/oracle-xe:slim-faststart AS oracle_xe
 
 # provider: postgres
 # property: test-resources.containers.postgres.image-name
-FROM postgres:18.6 AS postgres
+FROM postgres:18.7 AS postgres
 
 # provider: pulsar
 # property: test-resources.containers.pulsar.image-name
@@ -123,11 +123,11 @@ FROM apachepulsar/pulsar:4.2.6 AS pulsar
 
 # provider: rabbitmq
 # property: test-resources.containers.rabbitmq.image-name
-FROM rabbitmq:4.3.5 AS rabbitmq
+FROM rabbitmq:4.4.0 AS rabbitmq
 
 # provider: redis
 # property: test-resources.containers.redis.image-name
-FROM redis:8.10.0 AS redis
+FROM redis:8.10.3 AS redis
 
 # provider: redis-cluster
 # property: test-resources.containers.redis.image-name
@@ -139,7 +139,7 @@ FROM chrislusf/seaweedfs:4.59 AS seaweedfs
 
 # provider: solr
 # property: test-resources.containers.solr.image-name
-FROM solr:9.8.0 AS solr
+FROM solr:9.11.0 AS solr
 
 # provider: hashicorp-vault
 # property: test-resources.containers.hashicorp-vault.image-name

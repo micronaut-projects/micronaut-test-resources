@@ -15,15 +15,15 @@ FROM mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-preview AS azu
 
 # provider: hashicorp-consul
 # property: test-resources.containers.hashicorp-consul.image-name
-FROM hashicorp/consul:2.0.3 AS consul
+FROM hashicorp/consul:2.1.1 AS consul
 
 # provider: couchbase
 # property: test-resources.containers.couchbase.image-name
-FROM couchbase/server:8.0.2 AS couchbase
+FROM couchbase/server:8.0.5 AS couchbase
 
 # provider: elasticsearch
 # property: test-resources.containers.elasticsearch.image-name
-FROM docker.elastic.co/elasticsearch/elasticsearch:9.5.2 AS elasticsearch
+FROM docker.elastic.co/elasticsearch/elasticsearch:9.6.0 AS elasticsearch
 
 # provider: floci
 # property: test-resources.containers.floci.image-name
@@ -43,19 +43,19 @@ FROM quay.io/infinispan/server:16.2.2 AS infinispan
 
 # provider: kafka
 # property: test-resources.containers.kafka.image-name
-FROM apache/kafka:4.3.1 AS kafka
+FROM apache/kafka:4.4.0 AS kafka
 
 # provider: kafka-schema-registry
 # property: test-resources.containers.kafka-schema-registry.image-name
-FROM confluentinc/cp-schema-registry:8.3.1 AS kafka_schema_registry
+FROM confluentinc/cp-schema-registry:8.4.1 AS kafka_schema_registry
 
 # provider: kafka-connect
 # property: test-resources.containers.kafka-connect.image-name
-FROM confluentinc/cp-kafka-connect:8.3.1 AS kafka_connect
+FROM confluentinc/cp-kafka-connect:8.4.1 AS kafka_connect
 
 # provider: kafka-ksqldb
 # property: test-resources.containers.kafka-ksqldb.image-name
-FROM confluentinc/cp-ksqldb-server:8.3.1 AS kafka_ksqldb
+FROM confluentinc/cp-ksqldb-server:8.4.1 AS kafka_ksqldb
 
 # provider: keycloak
 # property: test-resources.containers.keycloak.image-name
@@ -67,11 +67,11 @@ FROM localstack/localstack:4.14.0 AS localstack
 
 # provider: mailpit
 # property: test-resources.containers.mailpit.image-name
-FROM axllent/mailpit:v1.30.7 AS mailpit
+FROM axllent/mailpit:v1.35.1 AS mailpit
 
 # provider: mariadb
 # property: test-resources.containers.mariadb.image-name
-FROM mariadb:12.3.2 AS mariadb
+FROM mariadb:12.3.4 AS mariadb
 
 # provider: minio
 # property: test-resources.containers.minio.image-name
@@ -79,7 +79,7 @@ FROM pgsty/minio:RELEASE.2026-08-04T00-00-00Z AS minio
 
 # provider: mongodb
 # property: test-resources.containers.mongodb.image-name
-FROM mongo:8.3.8 AS mongodb
+FROM mongo:8.3.18 AS mongodb
 
 # provider: mssql
 # property: test-resources.containers.mssql.image-name
@@ -91,11 +91,11 @@ FROM mysql:26.7.0 AS mysql
 
 # provider: mysql
 # property: test-resources.containers.mysql.image-name
-FROM container-registry.oracle.com/mysql/community-server:26.7.1 AS mysql_community
+FROM container-registry.oracle.com/mysql/community-server:26.10.0 AS mysql_community
 
 # provider: neo4j
 # property: test-resources.containers.neo4j.image-name
-FROM neo4j:5.26.29 AS neo4j
+FROM neo4j:5.26.35 AS neo4j
 
 # provider: opensearch
 # property: test-resources.containers.opensearch.image-name
@@ -103,7 +103,7 @@ FROM opensearchproject/opensearch:3.8.0 AS opensearch
 
 # provider: opentelemetry
 # property: test-resources.containers.opentelemetry.image-name
-FROM grafana/otel-lgtm:0.30.2 AS opentelemetry
+FROM grafana/otel-lgtm:0.44.0 AS opentelemetry
 
 # provider: oracle
 # property: test-resources.containers.oracle.image-name
@@ -119,7 +119,7 @@ FROM postgres:18.6 AS postgres
 
 # provider: pulsar
 # property: test-resources.containers.pulsar.image-name
-FROM apachepulsar/pulsar:4.2.4 AS pulsar
+FROM apachepulsar/pulsar:4.2.6 AS pulsar
 
 # provider: rabbitmq
 # property: test-resources.containers.rabbitmq.image-name
@@ -135,7 +135,7 @@ FROM grokzen/redis-cluster:7.2.5 AS redis_cluster
 
 # provider: seaweedfs
 # property: test-resources.containers.seaweedfs.image-name
-FROM chrislusf/seaweedfs:4.42 AS seaweedfs
+FROM chrislusf/seaweedfs:4.59 AS seaweedfs
 
 # provider: solr
 # property: test-resources.containers.solr.image-name

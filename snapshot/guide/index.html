@@ -390,7 +390,7 @@ POM or via the command-line).</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>mysql</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>container-registry.oracle.com/mysql/community-server:26.7.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>container-registry.oracle.com/mysql/community-server:26.10.0</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.oracle.com/database/technologies/appdev/xe.html">Oracle Database XE</a></p></td>
@@ -1181,7 +1181,7 @@ r2dbc {
 <p>Elasticsearch support will automatically start an <a href="https://www.elastic.co/elasticsearch/">Elasticsearch container</a> and provide the value of the <code>elasticsearch.http-hosts</code> property.</p>
 </div>
 <div class="paragraph">
-<p>The default image (<code>docker.elastic.co/elasticsearch/elasticsearch:9.5.2</code>) can be overwritten by setting the <code>test-resources.containers.elasticsearch.image-name</code> property.
+<p>The default image (<code>docker.elastic.co/elasticsearch/elasticsearch:9.6.0</code>) can be overwritten by setting the <code>test-resources.containers.elasticsearch.image-name</code> property.
 The default tag can be overwritten by setting the <code>test-resources.containers.elasticsearch.image-tag</code> property.</p>
 </div>
 
@@ -1474,17 +1474,17 @@ Each service depends on the Kafka broker container and uses the same test resour
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kafka.schema.registry.url</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>confluentinc/cp-schema-registry:8.3.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>confluentinc/cp-schema-registry:8.4.1</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>8081</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kafka.connect.url</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>confluentinc/cp-kafka-connect:8.3.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>confluentinc/cp-kafka-connect:8.4.1</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>8083</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>kafka.ksqldb.url</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>confluentinc/cp-ksqldb-server:8.3.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>confluentinc/cp-ksqldb-server:8.4.1</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>8088</code></p></td>
 </tr>
 </tbody>
@@ -2756,7 +2756,7 @@ endpoint = "http://collector.example:4317"</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The default backend is <code>lgtm</code>, the default protocol is <code>grpc</code>, and the default image is <code>grafana/otel-lgtm:0.30.2</code>.
+<p>The default backend is <code>lgtm</code>, the default protocol is <code>grpc</code>, and the default image is <code>grafana/otel-lgtm:0.44.0</code>.
 The image can be changed with the standard container image settings:</p>
 </div>
 <div class="listingblock">
@@ -2765,7 +2765,7 @@ The image can be changed with the standard container image settings:</p>
   containers:
     opentelemetry:
       image-name: "grafana/otel-lgtm"
-      image-tag: 0.30.2</code></pre>
+      image-tag: 0.44.0</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -3558,7 +3558,7 @@ secrets = ["key1=value1", "key2=value2"]</code></pre>
 <p>Consul support will automatically start a <a href="https://www.consul.io/">HashiCorp Consul container</a> and provide the values of the <code>consul.client.host</code>, <code>consul.client.port</code>, and <code>consul.client.default-zone</code> properties.</p>
 </div>
 <div class="paragraph">
-<p>The default image (<code>hashicorp/consul:2.0.3</code>) can be overwritten by setting the <code>test-resources.containers.hashicorp-consul.image-name</code> property.</p>
+<p>The default image (<code>hashicorp/consul:2.1.1</code>) can be overwritten by setting the <code>test-resources.containers.hashicorp-consul.image-name</code> property.</p>
 </div>
 <div class="paragraph">
 <p>Key/value pairs can be inserted into HashiCorp Consul at startup with the <code>test-resources.containers.hashicorp-consul.kv-properties</code> property:</p>

@@ -107,12 +107,13 @@ include 'test-resources-infinispan'
 include 'test-resources-hazelcast'
 include 'test-resources-wiremock'
 
-// The examples of the user guide, in Java, Kotlin, Groovy, Python and Scala (project-base="test-suite-docs" of the snippet:: macros)
+// The examples of the user guide, in Java, Kotlin, Groovy, Python, Scala and TypeScript (project-base="test-suite-docs" of the snippet:: macros)
 include 'test-suite-docs-java'
 include 'test-suite-docs-kotlin'
 include 'test-suite-docs-groovy'
 include 'test-suite-docs-python'
 include 'test-suite-docs-scala'
+include 'test-suite-docs-typescript'
 
 extensionModules.each {
     String projectName = "test-resources-extensions-$it"
@@ -168,4 +169,6 @@ micronautBuild {
     importMicronautCatalog("micronaut-security")
     importMicronautCatalog("micronaut-serde")
     importMicronautCatalog("micronaut-sql")
+    // until Micronaut Core 5.4.0 is released
+    requiresDevelopmentVersion("micronaut-core", "claude/typescript-spike-tsc-api")
 }

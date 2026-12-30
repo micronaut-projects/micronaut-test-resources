@@ -1,0 +1,35 @@
+plugins {
+    id 'java-library'
+    id 'scala'
+    id 'io.micronaut.build.internal.test-resources-docs'
+}
+
+def scalaVersion = libs.versions.scala.get()
+
+// The examples of the guide, in Scala, processed by the Micronaut compiler plugin.
+dependencies {
+    // Published once per full Scala version
+    scalaCompilerPlugins "io.micronaut.scala:micronaut-inject-scala_${scalaVersion}:${libs.versions.micronaut.scala.get()}"
+
+    testImplementation libs.scala3.library
+    testImplementation projects.micronautTestResourcesExtensionsCore
+    testImplementation projects.micronautTestResourcesExtensionsJunitPlatform
+    testImplementation mnTest.junit.platform.launcher
+    testImplementation mn.micronaut.http
+    testImplementation mnEmail.micronaut.email.javamail
+    testImplementation libs.wiremock
+    testImplementation mnTest.micronaut.test.junit5
+
+    testRuntimeOnly libs.micronaut.runtime.scala
+    testRuntimeOnly mnTest.junit.jupiter.engine
+    testRuntimeOnly mnSerde.micronaut.serde.jackson
+    testRuntimeOnly mn.snakeyaml
+    testRuntimeOnly mnEmail.eclipse.angus
+    testRuntimeOnly mnLogging.logback.classic
+}
+
+tasks.withType(ScalaCompile).configureEach {
+    // Without this Gradle asks for Java 8 bytecode, which Scala 3.9 rejects
+    scalaCompileOptions.additionalParameters.add('-release:25')
+    scalaCompileOptions.forkOptions.jvmArgs.add('--add-modules=java.compiler')
+}
